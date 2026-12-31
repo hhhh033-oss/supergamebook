@@ -401,6 +401,15 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
   else{ctx.fillStyle='#8a5d34';ctx.fillRect(x,GY,w,H-GY)}
   for(let px=x+Math.max(0,Math.ceil((-122-x)/122)*122);px<x+w;px+=122)drawEl('platform',px,GY-12,122,42); // world-locked tiles (was x-(cam%122): 2x slide)
   ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,GY-12);ctx.lineTo(x+w,GY-12);ctx.stroke()}
+ // visible deep pit at gaps: bg path must NOT look like ground here (Stanley: fell through)
+ for(const g of gaps){const x=g[0]-cam,w=g[1]-g[0];if(x+w<0||x>W)continue;
+  ctx.fillStyle='#2a1608';ctx.fillRect(x,GY-14,w,H-GY+14);
+  ctx.fillStyle='#120a04';ctx.fillRect(x+10,GY+26,w-20,H-GY-26);
+  ctx.fillStyle='#5a3a1a';for(let py=GY+6;py<H-8;py+=26){ctx.fillRect(x,py,10,14);ctx.fillRect(x+w-10,py+12,10,14)}
+  ctx.strokeStyle='#000';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x,GY-14);ctx.lineTo(x,H);ctx.moveTo(x+w,GY-14);ctx.lineTo(x+w,H);ctx.stroke();
+  ctx.fillStyle='#ffc61a';ctx.strokeStyle='#000';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(x-26,GY-64);ctx.lineTo(x+2,GY-14);ctx.lineTo(x-54,GY-14);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#000';ctx.font='900 34px sans-serif';ctx.textAlign='center';ctx.fillText('!',x-26,GY-22)}
  for(const pl of stage.plats)drawPlat(pl[0]-cam,GY+pl[1]-856,pl[2]);
  // goal marker: floating pixel cloud with ? (generated + Snapper, 79x45 art at 2x grid)
  const tx=stage.trigger-cam;
