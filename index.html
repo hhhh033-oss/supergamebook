@@ -166,7 +166,7 @@ const INTERACT=[
  {bricks:[[400,612],[1710,612]],carrots:[[1200,740],[2450,740]],springs:[[890],[2190]],bushes:[[260,'green'],[2500,'grey']],switches:[],crates:[],noises:[],rocks:[700,1400,2100],knocks:[]},
  {bricks:[[390,612],[1600,612]],carrots:[[650,740],[1850,740]],springs:[[880],[1900]],bushes:[[800,'green'],[1750,'grey']],switches:[[480]],crates:[],noises:[],rocks:[],knocks:[]},
  {bricks:[[370,612],[1680,612]],carrots:[[750,740],[2050,740],[2650,740]],springs:[[860],[2260]],bushes:[[350,'green'],[1950,'grey']],switches:[[1150]],crates:[],noises:[],rocks:[],knocks:[600,1200,1800,2400]}];
-let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0; // no wooden door (Stanley): switches stay, path always open
+let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0,stageCoins0=0,stageCarrots0=0; // no wooden door (Stanley): switches stay, path always open
 const CHOICES={
  wake:{clip:'wake',ask:'What is going on out there?',sub:'Listen first! What should Super Rabbit Boy do?',opts:[
    {t:'KEEP SLEEPING',icon:'bed',fail:'sleep',failText:'He dreams about scary, noisy carrots!'},
@@ -202,7 +202,7 @@ function loadStage(i,keep){stageIdx=i;stage=STAGES[i];cam=0;camX=0;
  rocks=(IT.rocks||[]).map(x=>({x,hit:0}));
  knocks=(IT.knocks||[]).map(x=>({x,done:0}));
  for(const rk of rocks)robots.push({x:rk.x+150,min:rk.x+40,max:rk.x+300,dir:-1,dead:0,static:false,hidden:true,rockX:rk.x}); // p81 ambush, hidden till rock touched
- if(!keep){} hud()}
+ if(!keep){stageCoins0=coinsGot;stageCarrots0=carrotsGot} hud()}
 function startGame(){coinsGot=0;carrotsGot=0;hearts=3;loadStage(0);state='play';show(null);
  playClip('intro','I have the new Super Rabbit Boy game. Stop King Viking!','Sunny')}
 function hint(t){const s=$('subtitle');s.textContent=t;s.classList.add('on');clearTimeout(hint.tm);hint.tm=setTimeout(()=>s.classList.remove('on'),2000)}
@@ -299,11 +299,11 @@ function update(){frame++;
    if(P.dashT>0){r.dead=1;coinsGot+=2;hud();beep(160,.2,'triangle');shake=6;P.vx=P.face*6;burst(r.x+42,ry+40,'#ff5fa2',16);burst(r.x+42,ry+40,'#ffc61a',8);hint('Bump! Robot down! +2')}
    else if(P.vy>2&&P.y+P.h-ry<46){r.dead=1;P.vy=keys.jump?-16.5:-12.5;P.stretch=1;coinsGot+=2;hud();beep(180,.18,'triangle');shake=5;burst(r.x+42,ry+40,'#ff5fa2',14);burst(r.x+42,ry+40,'#ffc61a',6)}
    else if(P.invuln<=0){hearts--;hud();P.invuln=90;P.hurtT=22;P.vx=-P.face*7;P.vy=-9;P.x+=P.vx*3;beep(220,.25,'sawtooth');shake=7;
-    if(hearts<=0){hearts=3;hud();loadStage(stageIdx);const s=$('subtitle');s.textContent='Oh, bloop! Try again!';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),2200)}}}}
+    if(hearts<=0){hearts=3;coinsGot=stageCoins0;carrotsGot=stageCarrots0;loadStage(stageIdx,true);hud();const s=$('subtitle');s.textContent='Oh, bloop! Try again!';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),2200)}}}}
  // --- in-scene interactions ---
  for(const b of bricks){if(b.bump>0)b.bump--;
   if(!b.hit&&P.vy<0&&P.x+P.w>b.x&&P.x<b.x+64&&Math.abs(P.y-(GY+b.dy+64))<26){b.hit=1;b.bump=10;P.vy=3;coinsGot+=3;hud();beep(1560,.16);burst(b.x+32,GY+b.dy-8,'#ffc61a',12);hint('+3 coins!')}}
- for(const c of carrots){if(!c.got&&Math.abs(c.x-(P.x+32))<56&&Math.abs(GY+c.dy-(P.y+55))<76){c.got=true;carrotsGot++;hearts=Math.min(3,hearts+ (carrotsGot%2?0:1));hud();beep(1040,.18,'triangle');burst(c.x,GY+c.dy,'#ff8c1a',12);hint('Yummy carrot! Carrots: '+carrotsGot)}}
+ for(const c of carrots){if(!c.got&&Math.abs(c.x-(P.x+32))<56&&Math.abs(GY+c.dy-(P.y+55))<76){c.got=true;carrotsGot++;const healed=hearts<3;hearts=Math.min(3,hearts+1);hud();beep(1040,.18,'triangle');burst(c.x,GY+c.dy,'#ff8c1a',12);if(healed)burst(P.x+32,P.y+30,'#ff5fa2',10);hint(healed?'Yummy carrot! +1 heart! Carrots: '+carrotsGot:'Yummy carrot! Hearts full. Carrots: '+carrotsGot)}}
  for(const sp of springs){if(sp.squash>0)sp.squash--;
   if(P.vy>=0&&P.x+P.w>sp.x&&P.x<sp.x+72&&Math.abs(P.y+P.h-GY)<30){P.vy=-23;P.springT=40;P.onGround=false;P.stretch=1;sp.squash=10;beep(700,.2);dust(sp.x+36,GY,6);hint('Boing!')}}
  for(const bu of bushes){if(!bu.shaken&&Math.abs(P.x+32-(bu.x+50))<70&&(P.onGround||P.dashT>0)){bu.shaken=1;coinsGot+=3;hud();beep(1320,.15);
@@ -485,7 +485,7 @@ loadStage(0);hud();loop();
 // test hooks
 window.__game={get state(){return state},get stage(){return stageIdx},get coins(){return coinsGot},get hearts(){return hearts},
  start:startGame,choice:openChoice,pick:pickOpt,goto:i=>{show(null);state='play';loadStage(i)},
- setX:x=>{P.x=x},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot}),win:winLevel,retry:failRetry};
+ setX:x=>{P.x=x},setHearts:h=>{hearts=h;hud()},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot}),win:winLevel,retry:failRetry};
 const shot=new URLSearchParams(location.search).get('shot');
 if(shot){setTimeout(()=>{if(shot==='hud'){startGame();loadStage(2);P.x=620}
  if(shot==='choice'){startGame();openChoice('wake')}
