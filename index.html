@@ -148,24 +148,24 @@ function beep(f,d,type){try{const AC=beep.ac||(beep.ac=new(window.AudioContext||
 // ---------- stages (book route L1: 35→53→71→81→100/110→119→1→45) ----------
 // trigger = cloud-? goal at the END of each map (Stanley: choices only at map end, never mid-map)
 const STAGES=[
- {bg:'castle',len:3400,name:'Castle Morning',coins:[[520,730],[1100,660],[1750,730],[2350,650],[2900,730]],plats:[[430,780,190],[1000,700,190],[1600,780,190],[2200,700,190],[2750,780,190]],robots:[],trigger:3060,choice:'wake'},
- {bg:'castle',len:3700,name:'At the Window',coins:[[480,720],[1200,650],[1900,730],[2600,650],[3150,730]],plats:[[400,770,190],[1100,700,190],[1800,780,190],[2500,700,190],[3050,780,190]],robots:[[3420,0,0],[3520,0,0],[3620,0,0]],trigger:3300,choice:'window'},
- {bg:'hedge',len:5200,name:'Chase Robots!',coins:[[420,730],[1100,650],[1750,730],[2500,640],[3300,730],[4100,650],[4700,730]],plats:[[340,780,200],[1000,700,200],[1650,780,200],[2350,690,200],[3150,780,200],[3950,700,200],[4600,780,200]],robots:[[1100,900,1300],[3000,2800,3200],[4300,4100,4500]],gaps:[[1900,2050],[3600,3750]],trigger:4860,choice:'bush'},
- {bg:'hedge',len:4300,name:'Robots!',coins:[[500,720],[1400,650],[2300,730],[3200,650],[3750,730]],plats:[[420,770,200],[1300,700,200],[2200,780,200],[3100,700,200]],robots:[[4020,0,0],[4120,0,0],[4220,0,0]],trigger:3900,choice:'robots'},
- {bg:'hedge',len:3400,name:'Which Way?',coins:[[460,730],[1300,660],[2100,730],[2850,660]],plats:[[380,780,200],[1200,710,200],[2000,780,200],[2700,710,200]],robots:[[1800,1600,2000]],trigger:3060,choice:'depart'},
- {bg:'town',len:4600,name:'Empty Animal Town',coins:[[430,730],[1200,650],[2000,730],[2800,650],[3600,730],[4150,650]],plats:[[350,780,200],[1100,700,200],[1900,780,200],[2700,690,200],[3500,780,200],[4050,700,200]],robots:[[2000,1800,2200]],trigger:4260,choice:'win'}];
+ {bg:'castle',len:2250,name:'Castle Morning',coins:[[450,640],[910,520],[1440,640],[1840,520]],plats:[[360,700,190],[820,580,260],[1350,700,190],[1750,580,260]],robots:[],trigger:1910,choice:'wake'},
+ {bg:'castle',len:2625,name:'At the Window',coins:[[420,640],[980,520],[1560,640],[2120,520]],plats:[[330,700,190],[890,580,260],[1470,700,190],[2030,580,260]],robots:[[2380,0,0],[2480,0,0],[2580,0,0]],trigger:2285,choice:'window'},
+ {bg:'hedge',len:3750,name:'Chase Robots!',coins:[[400,640],[960,520],[1900,640],[2500,520],[3250,640]],plats:[[310,700,200],[870,580,270],[1810,700,200],[2410,580,270],[3160,700,200]],robots:[[800,650,1000],[2200,2050,2350],[3100,2950,3250]],gaps:[[1450,1600],[2750,2900]],trigger:3410,choice:'bush'},
+ {bg:'hedge',len:2925,name:'Robots!',coins:[[430,640],[1040,520],[1740,640],[2340,520]],plats:[[340,700,200],[950,580,270],[1650,700,200],[2250,580,270]],robots:[[2700,0,0],[2800,0,0],[2900,0,0]],trigger:2585,choice:'robots'},
+ {bg:'hedge',len:2400,name:'Which Way?',coins:[[420,640],[1030,520],[1630,640],[2050,520]],plats:[[330,700,200],[940,580,270],[1540,700,200],[1960,580,270]],robots:[[1300,1150,1450]],trigger:2060,choice:'depart'},
+ {bg:'town',len:3150,name:'Empty Animal Town',coins:[[400,640],[1010,520],[1710,640],[2410,520]],plats:[[310,700,200],[920,580,270],[1620,700,200],[2320,580,270]],robots:[[1450,1300,1600]],trigger:2810,choice:'win'}];
 // in-scene interactions per stage, all from the book (Stanley 2027-01-01):
 // p35 window noise -> find the sound; p71 green bush left / grey bush right,
 // both searchable; p81 robots ambush from behind rocks; p100/110 dropped
 // letter -> p119 open it; p45 knock on houses in empty Animal Town; carrots.
 // Choices still trigger only at the cloud-? at the END of each (longer) map.
 const INTERACT=[
- {bricks:[[560,692],[1900,692]],carrots:[[900,730],[2100,730],[3000,740]],springs:[[1040],[2500]],bushes:[],switches:[[300]],crates:[],noises:[[700,'Clank! Clank! What is that noise?'],[1500,'Bloop! Bloop! It is getting louder!'],[2300,'Whirr! Clank! Almost there!'],[2920,'The noise is outside the window!']],rocks:[],knocks:[]},
- {bricks:[[520,682],[1700,682],[2700,682]],carrots:[[900,730],[2200,730]],springs:[[300],[2000]],bushes:[],switches:[],crates:[[620],[2400]],noises:[[1200,'Clank! The robots are outside!'],[2400,'Bloop! Three robots!']],rocks:[],knocks:[]},
- {bricks:[[760,612],[2600,602],[4200,612]],carrots:[[1400,740],[3000,740],[4700,740]],springs:[[1750],[3450]],bushes:[[900,'green'],[1600,'grey'],[2400,'green'],[3200,'grey'],[3900,'green'],[4500,'grey']],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
- {bricks:[[500,682],[2400,682]],carrots:[[1500,730],[3400,730]],springs:[[880],[2700]],bushes:[[300,'green'],[3600,'grey']],switches:[],crates:[],noises:[],rocks:[1000,2100,3200],knocks:[]},
- {bricks:[[900,622],[2300,622]],carrots:[[700,740],[1900,740],[2900,740]],springs:[[1080],[2600]],bushes:[[1250,'green'],[2400,'grey']],switches:[[560]],crates:[],noises:[],rocks:[],knocks:[]},
- {bricks:[[780,612],[2600,612],[3800,612]],carrots:[[1000,720],[2200,740],[3400,720],[4150,740]],springs:[[1010],[3000]],bushes:[[430,'green'],[2800,'grey']],switches:[[1660]],crates:[],noises:[],rocks:[],knocks:[800,1600,2400,3200,4000]}];
+ {bricks:[[420,612],[1410,612]],carrots:[[650,740],[1600,740]],springs:[[760],[1690]],bushes:[],switches:[[260]],crates:[],noises:[[500,'Clank! Clank! What is that noise?'],[1000,'Bloop! Bloop! It is getting louder!'],[1450,'Whirr! Clank! Almost there!'],[1820,'The noise is outside the window!']],rocks:[],knocks:[]},
+ {bricks:[[390,612],[1530,612]],carrots:[[700,740],[1800,740]],springs:[[260],[1970]],bushes:[],switches:[],crates:[[560],[1700]],noises:[[900,'Clank! The robots are outside!'],[1800,'Bloop! Three robots!']],rocks:[],knocks:[]},
+ {bricks:[[370,612],[1870,612],[3220,612]],carrots:[[1150,740],[2150,740],[3350,740]],springs:[[1360],[2660]],bushes:[[650,'green'],[1200,'grey'],[2050,'green'],[3050,'grey']],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[400,612],[1710,612]],carrots:[[1200,740],[2450,740]],springs:[[890],[2190]],bushes:[[260,'green'],[2500,'grey']],switches:[],crates:[],noises:[],rocks:[700,1400,2100],knocks:[]},
+ {bricks:[[390,612],[1600,612]],carrots:[[650,740],[1850,740]],springs:[[880],[1900]],bushes:[[800,'green'],[1750,'grey']],switches:[[480]],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[370,612],[1680,612]],carrots:[[750,740],[2050,740],[2650,740]],springs:[[860],[2260]],bushes:[[350,'green'],[1950,'grey']],switches:[[1150]],crates:[],noises:[],rocks:[],knocks:[600,1200,1800,2400]}];
 let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0; // no wooden door (Stanley): switches stay, path always open
 const CHOICES={
  wake:{clip:'wake',ask:'What is going on out there?',sub:'Listen first! What should Super Rabbit Boy do?',opts:[
@@ -276,7 +276,7 @@ function update(){frame++;
  // Down on a high platform: drop straight through to the ground (Stanley)
  if(keys.down&&P.onGround&&P.y+P.h<GY-4){P.dropT=16;P.y+=8;P.vy=2.5;P.onGround=false;P.coyote=0;dust(P.x+32,P.y+P.h,4)}if(P.invuln>0)P.invuln--;if(P.hurtT>0)P.hurtT--;
  if(P.jbuf>0&&(P.onGround||P.coyote>0)){P.vy=-16.5;P.onGround=false;P.coyote=0;P.jbuf=0;P.stretch=1;beep(520,.14);dust(P.x+32,P.y+P.h,5)}
- if(!keys.jump&&P.vy<-7)P.vy=-7;
+ if(!keys.jump&&P.vy<-7&&!(P.springT>0))P.vy=-7;if(P.springT>0)P.springT--;
  P.vy=Math.min(P.vy+0.75,19);
  const wasGround=P.onGround,fallV=P.vy;P.x+=P.vx;P.y+=P.vy;
  P.x=Math.max(10,Math.min(stage.len-80,P.x));P.onGround=false;
@@ -305,7 +305,7 @@ function update(){frame++;
   if(!b.hit&&P.vy<0&&P.x+P.w>b.x&&P.x<b.x+64&&Math.abs(P.y-(GY+b.dy+64))<26){b.hit=1;b.bump=10;P.vy=3;coinsGot+=3;hud();beep(1560,.16);burst(b.x+32,GY+b.dy-8,'#ffc61a',12);hint('+3 coins!')}}
  for(const c of carrots){if(!c.got&&Math.abs(c.x-(P.x+32))<56&&Math.abs(GY+c.dy-(P.y+55))<76){c.got=true;carrotsGot++;hearts=Math.min(3,hearts+ (carrotsGot%2?0:1));hud();beep(1040,.18,'triangle');burst(c.x,GY+c.dy,'#ff8c1a',12);hint('Yummy carrot! Carrots: '+carrotsGot)}}
  for(const sp of springs){if(sp.squash>0)sp.squash--;
-  if(P.vy>=0&&P.x+P.w>sp.x&&P.x<sp.x+72&&Math.abs(P.y+P.h-GY)<30){P.vy=-23;P.onGround=false;P.stretch=1;sp.squash=10;beep(700,.2);dust(sp.x+36,GY,6);hint('Boing!')}}
+  if(P.vy>=0&&P.x+P.w>sp.x&&P.x<sp.x+72&&Math.abs(P.y+P.h-GY)<30){P.vy=-23;P.springT=40;P.onGround=false;P.stretch=1;sp.squash=10;beep(700,.2);dust(sp.x+36,GY,6);hint('Boing!')}}
  for(const bu of bushes){if(!bu.shaken&&Math.abs(P.x+32-(bu.x+50))<70&&(P.onGround||P.dashT>0)){bu.shaken=1;coinsGot+=3;hud();beep(1320,.15);
    burst(bu.x+50,GY-50,bu.color==='grey'?'#9aa0aa':'#69b83e',10);burst(bu.x+50,GY-70,'#ffc61a',8);
    hint(bu.color==='grey'?'Rustle, rustle… No robots in the grey bush. +3':'Rustle, rustle… No robots in the green bush. +3')}}
