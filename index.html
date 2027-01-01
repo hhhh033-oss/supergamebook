@@ -494,8 +494,8 @@ function bossCockpit(x,cx,cy,w,h,shake){x.save();x.translate(cx+(shake||0),cy);
  x.fillStyle='#bfe9ff';x.strokeStyle='#000';x.lineWidth=Math.max(4,w*.045);
  x.beginPath();x.roundRect(-w/2,-h/2,w,h,h*.28);x.fill();x.stroke();
  x.save();x.beginPath();x.roundRect(-w/2,-h/2,w,h,h*.28);x.clip();
- if(IMG.kingStand&&IMG.kingStand.complete){const kw=w*.44,kh=kw*400/276;
-  x.drawImage(IMG.kingStand,0,0,276,250,-kw/2,-h*.20,kw,kh*250/400)}
+ if(IMG.kingStand&&IMG.kingStand.complete){const kw=w*.38,kh=kw*400/276;
+  x.drawImage(IMG.kingStand,0,0,276,250,-kw/2,-h*.14,kw,kh*250/400)}
  x.fillStyle='rgba(255,255,255,.35)';x.beginPath();
  x.moveTo(-w*.42,h*.5);x.lineTo(-w*.05,-h*.5);x.lineTo(w*.18,-h*.5);x.lineTo(-w*.18,h*.5);x.closePath();x.fill();
  x.restore();
@@ -595,7 +595,7 @@ function drawBossScene(){const c=$('bossCv');
  x.strokeStyle='#9aa0aa';x.lineWidth=26;x.lineCap='round';
  x.beginPath();x.moveTo(rx+W2*.05,gy-H2*.40-bob);x.lineTo(fx,fy);x.stroke();
  bossRobot(x,rx,gy-bob,H2*.66,Math.floor(bossT/11));
- bossCockpit(x,rx,gy-bob-H2*.315,W2*.30,H2*.205,bossOutcome==='laugh'?Math.sin(bossT/3)*6:0);
+ bossCockpit(x,rx,gy-bob-H2*.255,W2*.22,H2*.15,bossOutcome==='laugh'?Math.sin(bossT/3)*6:0);
  bossFist(x,fx,fy,W2*.118,fr2);
  bossRabbit(x,qx,qy,H2*.36,qrow,Math.floor(bossT/6),qface,qrot);
  x.textAlign='center';
