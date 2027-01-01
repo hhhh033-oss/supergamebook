@@ -76,21 +76,14 @@ h1.title .gold{color:#ffc61a}
 .bookhead{flex:none;display:flex;justify-content:space-between;align-items:baseline;font-weight:900;color:#141414;font-size:clamp(28px,7.4vw,44px);letter-spacing:1px;padding:0 2px 12px}
 #bossPage{color:#8a6a3b;font-size:.68em}
 #bossCv{position:static;transform:none;flex:1 1 0%;height:0;min-height:150px;width:100%;border:6px solid #000;border-radius:14px;background:#1450a0;display:block}
-.voicebar{flex:none;display:flex;align-items:center;gap:14px;margin:14px 0 0;background:#fffdf4;border:5px solid #000;border-radius:16px;padding:8px 16px 8px 10px;cursor:pointer}
-#bossReplay{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid #000;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.wave{display:flex;align-items:center;gap:5px;height:44px}
-.wave i{width:7px;border-radius:4px;background:#2f6df6;animation:waveb .7s ease-in-out infinite alternate}
-@keyframes waveb{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.voicepill{margin-left:auto;font-weight:900;letter-spacing:1px;color:#3a2a00;background:#fff3c4;border:4px solid #000;border-radius:12px;padding:6px 14px;font-size:17px}
+.bossTextBar{flex:none;display:flex;align-items:center;justify-content:center;margin:14px 0 0;background:#fffdf4;border:5px solid #000;border-radius:16px;padding:10px 18px;min-height:76px;text-align:center}
+#bossOptText{font-size:clamp(24px,6.4vw,38px);font-weight:900;color:#141414;line-height:1.15;letter-spacing:.5px}
 #bossOpts{flex:none;display:flex;gap:12px;justify-content:center;margin:26px auto 0;width:min(100%,560px)}
 .bopt{flex:1;max-width:172px;background:#7db8dd;border:6px solid #000;border-radius:14px;box-shadow:0 7px 0 #000;padding:0;cursor:pointer;position:relative;transition:transform .12s}
 .bopt canvas{position:static;transform:none;width:100%;aspect-ratio:4/5;display:block;border-radius:8px;pointer-events:none}
 .bopt.sel{outline:6px solid #ffc61a;outline-offset:2px;transform:scale(1.05)}
 .bopt.sel:before{content:'\25BC';position:absolute;top:-42px;line-height:1;left:50%;transform:translateX(-50%);color:#e23b3b;font-size:30px;text-shadow:0 2px 0 #000;z-index:2}
-.bookfoot{flex:none;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.navbtns{display:flex;gap:8px}
-.navbtn{background:none;border:none;color:#6b5636;font-size:36px;font-weight:900;cursor:pointer;padding:6px 12px;line-height:1}
-.navbtn:active{transform:scale(.9);color:#141414}
+.bookfoot{flex:none;display:flex;justify-content:flex-end;align-items:center;margin-top:12px}
 #bossABtn{width:72px;height:72px;border-radius:50%;background:#e23b3b;color:#fff;border:5px solid #000;box-shadow:0 6px 0 #000;font-size:34px;font-weight:900;cursor:pointer}
 #bossABtn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
 #sceneFade{position:absolute;inset:0;background:#0d1b38;opacity:0;pointer-events:none;z-index:15;transition:opacity .5s ease}
@@ -168,10 +161,9 @@ h1.title .gold{color:#ffc61a}
  <div class="overlay" id="bossOv"><div class="bookpage">
   <div class="bookhead"><span>ROBO-BOSS!</span><span id="bossPage">p. 15</span></div>
   <canvas id="bossCv" width="640" height="760"></canvas>
-  <div class="voicebar" id="bossVoice"><button id="bossReplay" aria-label="Listen again"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="#2f6df6" stroke="#000" stroke-width="1.6"/><path d="M17 9c1.2 1.6 1.2 4.4 0 6M19.5 6.5c2.4 3.2 2.4 7.8 0 11" stroke="#2f6df6" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-  <div class="wave"><i style="height:16px"></i><i style="height:30px;animation-delay:.1s"></i><i style="height:42px;animation-delay:.2s"></i><i style="height:24px;animation-delay:.3s"></i><i style="height:38px;animation-delay:.15s"></i><i style="height:18px;animation-delay:.25s"></i><i style="height:32px;animation-delay:.05s"></i><i style="height:26px;animation-delay:.12s"></i><i style="height:40px;animation-delay:.22s"></i></div><span class="voicepill">VOICE</span></div>
+  <div class="bossTextBar" id="bossTextBox"><span id="bossOptText"></span></div>
   <div id="bossOpts"></div>
-  <div class="bookfoot"><div class="navbtns"><button class="navbtn" id="bossPrevBtn" aria-label="Previous picture">&#9664;</button><button class="navbtn" id="bossNextBtn" aria-label="Next picture">&#9654;</button></div><button id="bossABtn" aria-label="Choose this picture">A</button></div>
+  <div class="bookfoot"><button id="bossABtn" aria-label="Choose this picture">A</button></div>
  </div></div>
 
  <div class="overlay" id="failOv"><div class="card"><h2>GAME OVER!</h2><img id="failImg" alt="" style="width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border:5px solid #000;border-radius:12px;;margin-top:10px"><p id="failText"></p>
@@ -449,7 +441,7 @@ function showCut(name,cb){if(!name||!ASSETS.cut||!ASSETS.cut[name]){cb&&cb();ret
  state='cut';cutCb=cb;$('cutImg').src=ASSETS.cut[name];$('cutText').textContent=CUT_TEXT[name]||'';const im=$('cutImg');im.style.animation='none';void im.offsetWidth;im.style.animation='';show('cutOv');sfx('pop');vib(30);fadeInScene()}
 function closeCut(){const cb=cutCb;cutCb=null;show(null);state='play';fadeInScene();cb&&cb()}
 let bossT=0,bossOutcome=null,bossPick=-1;
-function speakText(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function setBossText(){$('bossOptText').textContent=CHOICES[choiceId].opts[selOpt].t} // white box = selected option English, no voice (Stanley)
 // each picture choice shows its ACTION, animated (Stanley: 选项要看到动作)
 function bossAct(o){return o.t.indexOf('LAUGH')===0?'laugh':o.fail?'attack':o.again?'dodge':o.go===17?'run':'pillar'}
 function openBossChoice(id){choiceId=id;state='bosschoice';selOpt=0;bossOutcome=null;bossPick=-1;bossT=0;
@@ -458,16 +450,16 @@ function openBossChoice(id){choiceId=id;state='bosschoice';selOpt=0;bossOutcome=
  [...$('bossOpts').children].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
   if(i===selOpt)pickBoss(i);else{selOpt=i;beep(660,.07);vib(12);
    [...$('bossOpts').children].forEach((q,j)=>q.classList.toggle('sel',j===i));
-   speakText(CHOICES[choiceId].opts[i].t)}});
- show('bossOv');playClip(c.clip);speakText(c.ask);requestAnimationFrame(bossLoop)}
+   setBossText()}});
+ setBossText();stopAudio();show('bossOv');requestAnimationFrame(bossLoop)}
 function moveBossSel(d){const n=CHOICES[choiceId].opts.length;selOpt=(selOpt+d+n)%n;beep(660,.07);vib(12);
  [...$('bossOpts').children].forEach((b,i)=>b.classList.toggle('sel',i===selOpt));
- speakText(CHOICES[choiceId].opts[selOpt].t)}
+ setBossText()}
 function pickBoss(i){if(state!=='bosschoice')return;bossPick=i;selOpt=i;state='bossanim';bossT=0;
  const o=CHOICES[choiceId].opts[i];
  bossOutcome={attack:'caught',dodge:'dodge',run:'run',pillar:'smash',laugh:'laugh'}[bossAct(o)];
  [...$('bossOpts').children].forEach((b,j)=>b.classList.toggle('sel',j===i));
- sfx('pop');vib(30);speakText(o.t);
+ sfx('pop');vib(30);setBossText();
  setTimeout(()=>{state='choice';pickOpt(i)},1750)}
 let bossPrev={};
 function bossLoop(){if(state!=='bosschoice'&&state!=='bossanim')return;bossT++;
@@ -502,8 +494,8 @@ function bossCockpit(x,cx,cy,w,h,shake){x.save();x.translate(cx+(shake||0),cy);
  x.fillStyle='#bfe9ff';x.strokeStyle='#000';x.lineWidth=Math.max(4,w*.045);
  x.beginPath();x.roundRect(-w/2,-h/2,w,h,h*.28);x.fill();x.stroke();
  x.save();x.beginPath();x.roundRect(-w/2,-h/2,w,h,h*.28);x.clip();
- if(IMG.kingStand&&IMG.kingStand.complete){const kw=w*.72,kh=kw*400/276;
-  x.drawImage(IMG.kingStand,0,0,276,250,-kw/2,-h*.52,kw,kh*250/400)}
+ if(IMG.kingStand&&IMG.kingStand.complete){const kw=w*.44,kh=kw*400/276;
+  x.drawImage(IMG.kingStand,0,0,276,250,-kw/2,-h*.20,kw,kh*250/400)}
  x.fillStyle='rgba(255,255,255,.35)';x.beginPath();
  x.moveTo(-w*.42,h*.5);x.lineTo(-w*.05,-h*.5);x.lineTo(w*.18,-h*.5);x.lineTo(-w*.18,h*.5);x.closePath();x.fill();
  x.restore();
@@ -667,7 +659,7 @@ addEventListener('keydown',e=>{const k=e.key;
  else if(state==='cut'&&(k==='Enter'||k===' '))closeCut();
  else if((state==='fail')&&(k==='Enter'||k===' '))failRetry();
  else if(state==='win'&&(k==='Enter'||k===' '))$('againBtn').click();
- if(k==='r'||k==='R'){if(state==='choice')playClip(CHOICES[choiceId].clip,CHOICES[choiceId].ask);else if(curClip)playClip(curClip)}
+ if(k==='r'||k==='R'){if(state==='bosschoice'||state==='bossanim'){}else if(state==='choice')playClip(CHOICES[choiceId].clip,CHOICES[choiceId].ask);else if(curClip)playClip(curClip)}
  if(k==='Escape'||k==='p'||k==='P')togglePause()});
 addEventListener('keyup',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='a')keys.left=false;if(k==='ArrowRight'||k==='d')keys.right=false;
@@ -682,10 +674,6 @@ $('restartBtn').onclick=startGame;$('pauseHome').onclick=goHome;
 $('startBtn').onclick=startGame;$('lv1').onclick=startGame;$('lv2').onclick=startChapter2;$('lv3').onclick=startChapter3;$('lv4').onclick=startChapter4;$('lv5').onclick=startChapter5;$('retryBtn').onclick=failRetry;$('failHome').onclick=goHome;
 $('againBtn').onclick=()=>{if(nextChapter){const n=nextChapter;nextChapter=null;n()}else startGame()};$('winHome').onclick=goHome;
 $('cutBtn').onclick=closeCut;
-function bossReplayAll(){if(choiceId&&state==='bosschoice'){playClip(CHOICES[choiceId].clip);speakText(CHOICES[choiceId].ask+' ');speakText(CHOICES[choiceId].opts[selOpt].t)}}
-$('bossReplay').onclick=bossReplayAll;$('bossVoice').onclick=bossReplayAll;
-$('bossPrevBtn').onclick=()=>{if(state==='bosschoice')moveBossSel(-1)};
-$('bossNextBtn').onclick=()=>{if(state==='bosschoice')moveBossSel(1)};
 $('bossABtn').onclick=()=>{if(state==='bosschoice')pickBoss(selOpt)};
 $('replayBtn').onclick=()=>{if(choiceId)playClip(CHOICES[choiceId].clip,CHOICES[choiceId].ask)};
 function goHome(){stopAudio();state='cover';loadStage(0);show('cover')}
