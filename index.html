@@ -149,7 +149,7 @@ h1.title .gold{color:#ffc61a}
   <div class="sub">SUPER RABBIT BOY ADVENTURE</div>
   <img id="coverScene" alt="">
   <button class="bigbtn" id="startBtn"><span class="badge">A</span>START GAME</button>
-  <div class="levels"><div class="lv cur" id="lv1">1</div><div class="lv" id="lv2">2</div><div class="lv" id="lv3">3</div><div class="lv" id="lv4">4</div><div class="lv" id="lv5">5</div><div class="lv lock">6</div></div>
+  <div class="levels"><div class="lv cur" id="lv1">1</div><div class="lv" id="lv2">2</div><div class="lv" id="lv3">3</div><div class="lv" id="lv4">4</div><div class="lv" id="lv5">5</div><div class="lv" id="lv6">6</div></div>
  </div>
 
  <div class="overlay" id="choiceOv">
@@ -254,7 +254,13 @@ const STAGES=[
  // CHAPTER 5 Hidden Crown (book 8-16-25-34-43 / 70-80 / 52-61), reached by fail-retry doors + cover + after ch4
  {bg:'doors8',len:3200,name:'LEVEL 5 · Eight Doors',clip:'maze',sub:'Eight doors! Walk to a door and press UP!',coins:[[700,640],[1500,640],[2300,640]],plats:[],robots:[],doors8:1,char:true,trigger:99999,choice:'eightDoors',pts:[]},
  {bg:'factory',len:2700,name:'Jump Up for the Crown!',clip:'song',sub:'Jump up, up, up to the crown!',coins:[[470,540],[890,425],[1310,310],[1730,195],[2130,310]],plats:[[300,705,340],[720,590,340],[1140,475,340],[1560,360,340],[1960,475,340]],gaps:[[300,1980]],robots:[],crown:1,trigger:2360,choice:'crownTop',pts:[[2140,'treasure']]},
- {bg:'factory',len:2700,name:'Giant Rabbit Boy!',clip:'friends',sub:'The crown makes him GIANT!',coins:[[450,640],[1150,520]],plats:[[360,700,200],[1060,580,260]],robots:[[900,750,1050]],giant:1,trigger:2360,choice:'giantChoice',pts:[[2050,'friends']]}];
+ {bg:'factory',len:2700,name:'Giant Rabbit Boy!',clip:'friends',sub:'The crown makes him GIANT!',coins:[[450,640],[1150,520]],plats:[[360,700,200],[1060,580,260]],robots:[[900,750,1050]],giant:1,trigger:2360,choice:'giantChoice',pts:[[2050,'friends']]},
+ // CHAPTER 6 Hot-Air Balloon rescue (book 132 fight->31-49-67-86-95-104-115-88-97-116-122-128-131)
+ {bg:'factory',len:3300,name:'LEVEL 6 · Robot Tide!',clip:'alarm',sub:'More and more robots stream out of the factory!',coins:[[450,640],[1200,520],[1950,640],[2650,520]],plats:[[360,700,200],[1110,580,260],[1860,700,200],[2560,580,260]],robots:[[850,700,1000],[1350,1200,1500],[1850,1700,2000],[2350,2200,2500],[2750,2600,2900]],trigger:2960,choice:'tide6',wave:true,pts:[[600,'alarm']]},
+ {bg:'corridor',len:2700,name:'Door Maze',clip:'maze',sub:'A maze of doors and hallways!',coins:[[450,640],[1150,520],[1850,640]],plats:[[360,700,200],[1060,580,260],[1760,700,200]],robots:[[1400,1250,1550]],trigger:2360,choice:'maze88',pts:[[800,'lever'],[1500,'conveyor']]},
+ {bg:'corridor',len:2700,name:'Singing Doors',clip:'song',sub:'I can hear Singing Dog singing!',coins:[[450,640],[1150,520],[1850,640]],plats:[[360,700,200],[1060,580,260],[1760,700,200]],robots:[],trigger:2360,choice:'song97',char:true,pts:[[2050,'dog']]},
+ {bg:'maze',len:2700,name:'Friends Escape!',clip:'friends',sub:'Quick, everyone! Let us get out of here!',coins:[[450,640],[1150,520],[1850,640]],plats:[[360,700,200],[1060,580,260],[1760,700,200]],robots:[[1100,950,1250]],trigger:2360,choice:'fist122',char:true,pts:[[1600,'cage'],[2050,'friends']]},
+ {bg:'hedge',len:2700,name:'Hot-Air Balloon!',clip:'friends',sub:'King Viking hot-air balloon! Jump in, everyone!',coins:[[450,640],[1150,520],[1850,640]],plats:[[360,700,200],[1060,580,260],[1760,700,200]],robots:[],trigger:2360,choice:'balloon131',char:true,pts:[[2050,'balloon']]}];
 // in-scene interactions per stage, all from the book (Stanley 2027-01-01):
 // p35 window noise -> find the sound; p71 green bush left / grey bush right,
 // both searchable; p81 robots ambush from behind rocks; p100/110 dropped
@@ -293,7 +299,12 @@ const INTERACT=[
  {bricks:[[700,612]],carrots:[[900,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
  {bricks:[],carrots:[],springs:[],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
  {bricks:[],carrots:[[650,740],[1450,740]],springs:[[600]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
- {bricks:[[700,612]],carrots:[[900,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]}];
+ {bricks:[[700,612]],carrots:[[900,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[700,612],[2100,612]],carrots:[[1050,740],[2400,740]],springs:[[1000],[2300]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[700,612]],carrots:[[1000,740],[2100,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[800,612]],carrots:[[1000,740],[2100,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[700,612]],carrots:[[900,740],[2250,740]],springs:[[1000]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
+ {bricks:[[700,612]],carrots:[[900,740]],springs:[[1000]],bushes:[[500,'green']],switches:[],crates:[],noises:[],rocks:[],knocks:[]}];
 let cannonSeq=null,climbTree=null,atTop=false,prevUp=false;let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0,pts=[],snake=null; // no wooden door (Stanley): switches stay, path always open
 const CHOICES={
  wake:{clip:'wake',ask:'What is going on out there?',sub:'Listen first! What should Super Rabbit Boy do?',opts:[
@@ -344,7 +355,7 @@ const CHOICES={
    {t:'OUTER SPACE',icon:'sign',fail:'space',failText:'Too far! You float into outer space!'},
    {t:'SEA MONSTER ISLAND',icon:'hole',fail:'monster',failText:'A sea monster! Swim away!'}]},
  gate:{clip:'gate',ask:'Robots guard the door!',sub:'Fight them, or sneak past?',opts:[
-   {t:'FIGHT THE ROBOTS!',icon:'attack',go:18,cut:'alarm',clip:'alarm',sub:'The alarm goes off inside the factory!'},
+   {t:'FIGHT THE ROBOTS!',icon:'attack',go:31,cut:'alarm',clip:'alarm',sub:'Super jump! More robots stream out of the factory!'},
    {t:'SNEAK PAST THEM',icon:'chase',go:19,cut:'gate',clip:'sneak',sub:'The robots have not spotted him!'}]},
  tide:{clip:'tide',ask:'Robots everywhere!',sub:'More and more robots! Now what?',opts:[
    {t:'RUN INSIDE!',icon:'chase',go:19,cut:'alarm',clip:'runpast',sub:'He runs past the robots and through the factory door!'},
@@ -386,7 +397,23 @@ const CHOICES={
    {t:'PUT ON THE CROWN!',icon:'attack',go:30,cut:'friends',clip:'friends',sub:'He grows and grows and grows!'}]},
  giantChoice:{clip:'friends',ask:'Giant Rabbit Boy!',sub:'King Viking is tiny now!',opts:[
    {t:'FLICK KING VIKING AWAY!',icon:'attack',win5:1,cut:'escape'},
-   {t:'LAUGH AT HIM!',icon:'talk',fail:'cage',failGo:28,failText:'The crown is stolen! Giant King Viking! Try the doors again!'}]}};
+   {t:'LAUGH AT HIM!',icon:'talk',fail:'cage',failGo:28,failText:'The crown is stolen! Giant King Viking! Try the doors again!'}]},
+ tide6:{clip:'tide',ask:'Robots everywhere!',sub:'More and more robots! Now what?',opts:[
+   {t:'KEEP STOMPING!',icon:'attack',wave:1},
+   {t:'RUN PAST THEM!',icon:'chase',go:19,cut:'alarm',clip:'runpast',sub:'He runs past the robots and through the factory door!'},
+   {t:'NO MORE ROBOTS — GO INSIDE!',icon:'sign',go:32,cut:'alarm',clip:'maze',sub:'No more robots! Into the factory to save his friends!'}]},
+ maze88:{clip:'maze',ask:'Which way to my friends?',sub:'Doors and hallways everywhere!',opts:[
+   {t:'UPPER DOOR',icon:'sign',fail:'ceiling',failGo:32,failText:'The ceiling is too low! No super jump! The robots catch him!'},
+   {t:'LOWER DOOR',icon:'sign',go:33,cut:'song',clip:'song',sub:'I can hear Singing Dog singing!'}]},
+ song97:{clip:'song',ask:'Which door is right?',sub:'Singing Dog is behind one of them!',opts:[
+   {t:'TOP DOOR',icon:'sign',go:32,cut:'song',clip:'maze',sub:'Back in the door maze!'},
+   {t:'MIDDLE DOOR',icon:'sign',fail:'cage',failGo:32,failText:'SLAM! A cage crashes down on him!'},
+   {t:'BOTTOM DOOR',icon:'talk',go:34,cut:'friends',clip:'friends',sub:'Super Rabbit Boy finds his friends!'}]},
+ fist122:{clip:'friends',ask:'A giant fist blocks the way!',sub:'Jump over it, or slide under it?',opts:[
+   {t:'JUMP OVER THE FIST!',icon:'attack',fail:'cage',failGo:32,failText:'Too tired! Robo-Boss grabs him! Try the maze again!'},
+   {t:'SLIDE UNDER THE FIST!',icon:'chase',go:35,cut:'escape',clip:'friends',sub:'SMASH! The fist breaks a hole in the wall!'}]},
+ balloon131:{clip:'friends',ask:'King Viking balloon!',sub:'Everyone jump in! Time to fly away!',opts:[
+   {t:'FLY AWAY!',icon:'chase',win6:1,cut:'escape'}]}};
 // ---------- state ----------
 let failGo=null;let state='cover',stageIdx=0,stage=null,cam=0,coinsGot=0,hearts=3,frame=0,shake=0;
 let P=null,robots=[],coins=[],choiceId=null,selOpt=0,failKind=null,lastGround={x:120,y:GY},parts=[],camX=0,snapCoins=0,snapCarrots=0;
@@ -411,6 +438,7 @@ function loadStage(i,keep,restore){fadeInScene();cannonSeq=null;climbTree=null;a
  snake=stage.snake?{x:1650,hp:3,hitCd:0,dead:0,lunge:0,warn:0}:null;
  if(!keep){} hud()}
 let nextChapter=null; // chapters connect: clear -> NEXT CHAPTER, no cover (Stanley)
+function startChapter6(keep){if(!keep){coinsGot=0;carrotsGot=0}hearts=3;loadStage(31);state='play';show(null);playClip('alarm','Super jump! More robots stream out of the factory!')}
 function startChapter5(keep){if(!keep){coinsGot=0;carrotsGot=0}hearts=3;loadStage(28);state='play';show(null);playClip('maze','Eight doors! Which one hides a power-up?')}
 function startChapter4(keep){if(!keep){coinsGot=0;carrotsGot=0}hearts=3;loadStage(24);state='play';show(null);playClip('alarm','King Viking has a giant Robo-Boss!')}
 function startChapter3(keep){if(!keep){coinsGot=0;carrotsGot=0}hearts=3;loadStage(17);state='play';show(null);playClip('gate','Super Rabbit Boy is almost at the factory!')}
@@ -628,11 +656,12 @@ function doPick(o){
    robots=robots.map((r,i)=>({x:900+i*500,min:750+i*500,max:1050+i*500,dir:-1,dead:0,static:false}));
    fx(P.x+32,P.y,{color:'#e23b3b',color2:'#ffc61a',n:36,text:'MORE ROBOTS!',shake:12,sfx:'boom',vib:[60,40,60],big:1});
    hint('More robots stream out! Stomp or bump them all!');playClip('tide','More robots! Now what should I do?');return}
- if(o.win3){winChapter3();return} if(o.win4){winChapter4();return} if(o.win5){winChapter5();return}
+ if(o.win3){winChapter3();return} if(o.win4){winChapter4();return} if(o.win5){winChapter5();return} if(o.win6){winChapter6();return}
  if(o.choice2){openChoice(o.choice2);fx(P.x+32,P.y,{color:'#2f6df6',color2:'#ffffff',n:26,text:'CORRECT!',sfx:'win',vib:40,big:1});return}
  show(null);state='play';loadStage(o.go);
  if(o.clip)playClip(o.clip,o.sub);else if(stage.clip)playClip(stage.clip,stage.sub)}
-function winChapter5(){state='win';nextChapter=null;$('againBtn').innerHTML='<span class="badge">A</span>PLAY AGAIN';show('winOv');try{localStorage.setItem('sgbUnlock','5')}catch(e){}playClip('win','You did an amazing job. You win!');$('winText').innerHTML='King Viking flies away!<br>LEVEL 5 CLEAR! Hidden crown ending!<br>Coins: '+coinsGot+' &nbsp; Carrots: '+carrotsGot}
+function winChapter6(){state='win';nextChapter=null;$('againBtn').innerHTML='<span class="badge">A</span>PLAY AGAIN';show('winOv');try{localStorage.setItem('sgbUnlock','6')}catch(e){}playClip('win','You did an amazing job. You win!');$('winText').innerHTML='Up, up and away in the hot-air balloon!<br>LEVEL 6 CLEAR! Balloon rescue ending!<br>Coins: '+coinsGot+' &nbsp; Carrots: '+carrotsGot}
+function winChapter5(){state='win';nextChapter=()=>startChapter6(true);$('againBtn').innerHTML='<span class="badge">A</span>NEXT CHAPTER \u25b6';show('winOv');try{localStorage.setItem('sgbUnlock','6')}catch(e){}playClip('win','You did an amazing job. You win!');$('winText').innerHTML='King Viking flies away!<br>LEVEL 5 CLEAR! Next: Balloon Rescue!<br>Coins: '+coinsGot+' &nbsp; Carrots: '+carrotsGot}
 function winChapter4(){state='win';nextChapter=()=>startChapter5(true);$('againBtn').innerHTML='<span class="badge">A</span>NEXT CHAPTER \u25b6';show('winOv');try{localStorage.setItem('sgbUnlock','5')}catch(e){}playClip('win','You did an amazing job. You win!');$('winText').innerHTML='Robo-Boss beaten! Party rescue!<br>LEVEL 4 CLEAR! Next: Hidden Crown!<br>Coins: '+coinsGot+' &nbsp; Carrots: '+carrotsGot}
 function winChapter3(){state='win';nextChapter=()=>startChapter4(true);$('againBtn').innerHTML='<span class="badge">A</span>NEXT CHAPTER \u25b6';show('winOv');try{localStorage.setItem('sgbUnlock','4')}catch(e){}playClip('friends','Quick, everyone, let us get out of here!');
  $('winText').innerHTML='Friends saved! Out of the factory!<br>LEVEL 3 CLEAR! Next: Robo-Boss!<br>Coins: '+coinsGot+' &nbsp; Carrots: '+carrotsGot+' &nbsp; Hearts: '+hearts+' / 3'}
@@ -671,7 +700,7 @@ function togglePause(){if(state==='play'){state='pause';show('pauseOv');if(curAu
  else if(state==='pause'){state='play';show(null);if(curAudio)curAudio.play().catch(()=>{})}}
 $('pauseBtn').onclick=togglePause;$('resumeBtn').onclick=togglePause;
 $('restartBtn').onclick=startGame;$('pauseHome').onclick=goHome;
-$('startBtn').onclick=startGame;$('lv1').onclick=startGame;$('lv2').onclick=startChapter2;$('lv3').onclick=startChapter3;$('lv4').onclick=startChapter4;$('lv5').onclick=startChapter5;$('retryBtn').onclick=failRetry;$('failHome').onclick=goHome;
+$('startBtn').onclick=startGame;$('lv1').onclick=startGame;$('lv2').onclick=startChapter2;$('lv3').onclick=startChapter3;$('lv4').onclick=startChapter4;$('lv5').onclick=startChapter5;$('lv6').onclick=startChapter6;$('retryBtn').onclick=failRetry;$('failHome').onclick=goHome;
 $('againBtn').onclick=()=>{if(nextChapter){const n=nextChapter;nextChapter=null;n()}else startGame()};$('winHome').onclick=goHome;
 $('cutBtn').onclick=closeCut;
 $('bossABtn').onclick=()=>{if(state==='bosschoice')pickBoss(selOpt)};
@@ -829,12 +858,13 @@ function update(){frame++;
     lever:['CLANK! +3','You pull the lever! Coins pop out!','#e23b3b','switch'],
     dog:['SINGING DOG!','I can hear Singing Dog! Which door is right?','#ffc61a','talk'],
     cage:['A CAGE!','Your friends were locked in here!','#9aa0aa','boom'],
-    friends:['FRIENDS!','Quick, everyone, let us get out of here!','#69b83e','win']}[q.type]||['POP!','','#ffc61a','pop'];
+    friends:['FRIENDS!','Quick, everyone, let us get out of here!','#69b83e','win'],
+    balloon:['BALLOON!','King Viking hot-air balloon! Jump in, everyone!','#ff6b9e','win']}[q.type]||['POP!','','#ffc61a','pop'];
    if(q.type==='dirt'||q.type==='tree'||q.type==='lever')coinsGot+=3;
    if(q.type==='chest'||q.type==='treasure')coinsGot+=5;
    hud();fx(q.x,GY-110,{color:M[2],color2:'#ffc61a',n:28,text:M[0],shake:q.type==='cannon'||q.type==='trapdoor'?10:4,sfx:M[3],vib:40,big:1,stop:3});hint(M[1]);
    if(q.type==='cannon'){cannonSeq={t:0,x:q.x};hint('Super Rabbit Boy climbs into the cannon!');return}
-   if(['whale','mole','ghost','mermaid','trapdoor','dog','friends'].includes(q.type)||(q.type==='crab'&&q.flag)){openChoice(stage.choice);return}}}
+   if(['whale','mole','ghost','mermaid','trapdoor','dog','friends','balloon'].includes(q.type)||(q.type==='crab'&&q.flag)){openChoice(stage.choice);return}}}
  if(snake&&!snake.dead){if(snake.hitCd>0)snake.hitCd--;
   const sx=snake.x,sy=GY-190,dist=P.x+32-sx;
   if(Math.abs(dist)<420){snake.warn++;
@@ -1014,6 +1044,8 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
  if(stageIdx===9){doorAt(stage.trigger-500,'A','#2f6df6');doorAt(stage.trigger-370,'H','#2f6df6');doorAt(stage.trigger-240,'T','#69b83e');doorAt(stage.trigger-110,'C','#2f6df6')}
  if(stageIdx===19){doorAt(stage.trigger-420,'','#ffc61a');doorAt(stage.trigger-280,'','#69b83e');doorAt(stage.trigger-140,'','#2f6df6')}
  if(stageIdx===22){doorAt(stage.trigger-420,'','#2f6df6');doorAt(stage.trigger-280,'','#e23b3b');doorAt(stage.trigger-140,'','#69b83e')}
+ if(stageIdx===32){doorAt(stage.trigger-420,'','#e23b3b');doorAt(stage.trigger-140,'','#69b83e')}
+ if(stageIdx===33){doorAt(stage.trigger-420,'','#2f6df6');doorAt(stage.trigger-280,'','#e23b3b');doorAt(stage.trigger-140,'','#69b83e')}
  for(const q of pts){const x=q.x-cam;if(x<-320||x>W+320)continue;
   const pop=q.pop?1+q.pop*0.02:1,bob=Math.round(Math.sin(frame/9+q.x)*3)*2;
   ctx.save();ctx.translate(x,GY);ctx.scale(pop,pop);ctx.translate(-x,-GY);
@@ -1057,6 +1089,21 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
   else if(q.type==='dog')spr('dog',220,220,bob);
   else if(q.type==='cage')spr('cage',300,280,0);
   else if(q.type==='friends')spr('friends',340,175,bob);
+  else if(q.type==='balloon'){const sway=Math.sin(frame/16+q.x)*8,by=GY-430+bob;
+   ctx.strokeStyle='#000';ctx.lineWidth=5;
+   ctx.beginPath();ctx.moveTo(x-90+sway,by+120);ctx.lineTo(x-70,GY-120);ctx.moveTo(x+90+sway,by+120);ctx.lineTo(x+70,GY-120);ctx.stroke();
+   ctx.fillStyle='#ff8fb5';ctx.beginPath();ctx.ellipse(x+sway,by,150,165,0,0,6.29);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#ff6b9e';ctx.beginPath();ctx.ellipse(x+sway-52,by,34,150,0,0,6.29);ctx.fill();
+   ctx.beginPath();ctx.ellipse(x+sway+52,by,34,150,0,0,6.29);ctx.fill();
+   ctx.strokeStyle='#000';ctx.lineWidth=7;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(x+sway-72,by-42);ctx.lineTo(x+sway-28,by-24);ctx.moveTo(x+sway+72,by-42);ctx.lineTo(x+sway+28,by-24);ctx.stroke();
+   ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x+sway-46,by-6,11,0,6.29);ctx.arc(x+sway+46,by-6,11,0,6.29);ctx.fill();
+   ctx.lineWidth=6;ctx.beginPath();ctx.arc(x+sway,by+66,34,3.5,5.9);ctx.stroke();
+   spr('friends',300,155,-118);
+   ctx.fillStyle='#c98a4b';ctx.strokeStyle='#000';ctx.lineWidth=5;
+   ctx.beginPath();ctx.roundRect(x-86,GY-126,172,104,12);ctx.fill();ctx.stroke();
+   ctx.strokeStyle='#8a5d34';ctx.lineWidth=4;
+   for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x-86,GY-126+i*26);ctx.lineTo(x+86,GY-126+i*26);ctx.stroke()}}
   else if(q.type==='cannon'){if(cannonSeq&&cannonSeq.t<70){const wig=Math.round(Math.sin(cannonSeq.t*0.9)*3)*2,sink=Math.min(26,cannonSeq.t*0.5);
    spr('cannon-rabbit',310,240,wig+sink)}
   else{spr('cannon',270,205,0);
@@ -1095,6 +1142,7 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
    else if(q.type==='dog'){ctx.fillStyle='#7a3fd1';ctx.font='900 44px sans-serif';
     for(let i=0;i<3;i++)ctx.fillText('♪',x-60+i*60,GY-270-Math.abs(Math.sin(bt+i))*26);bubble('SINGING DOG!',-350,'#b8860b')}
    else if(q.type==='friends'){spark('#69b83e',6,-300);bubble('LET US GO!',-370,'#3f9e3f')}
+   else if(q.type==='balloon'){spark('#ff6b9e',6,-640);bubble('JUMP IN!',-700,'#d6457a')}
    else if(q.type==='lever'){spark('#ffc61a',4,-240)}
    else if(q.type==='conveyor'){ctx.fillStyle='#ffc61a';ctx.font='900 36px sans-serif';ctx.fillText('→ → →',x,GY-230)}
    else if(q.type==='tree'){ctx.fillStyle='#69b83e';
@@ -1175,7 +1223,7 @@ loadStage(0);hud();loop();
 // test hooks
 window.__game={get state(){return state},get stage(){return stageIdx},get coins(){return coinsGot},get hearts(){return hearts},
  start:startGame,choice:openChoice,pick:pickOpt,setHearts:n=>{hearts=n;hud()},fx:()=>({floaters:floaters.length,rings:rings.length,hitstop,shake}),goto:i=>{show(null);state='play';loadStage(i)},
- setX:x=>{P.x=x},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice,char:!!stage.char}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot,robotX:robots.map(r=>Math.round(r.x)+':'+(r.dead?1:0))}),win:winLevel,win2:winChapter2,win3:winChapter3,retry:failRetry,skipCut:closeCut,cut:showCut,start2:startChapter2,start3:startChapter3,start4:startChapter4,start5:startChapter5,win4:winChapter4,win5:winChapter5,cannonSeq:()=>cannonSeq?cannonSeq.t:null,bossSel:()=>selOpt,moveBoss:moveBossSel,pickBoss:pickBoss,bossActs:()=>[...document.getElementById('bossOpts').children].map(b=>b.dataset.act),doors8:()=>DOORS8.map(d=>({n:d.n,x:Math.round(d.f*stage.len)})),nearDoor:()=>nearDoor8?nearDoor8.n:null,snake:()=>snake?{hp:snake.hp,dead:snake.dead,x:Math.round(snake.x)}:null,pts:()=>pts.map(q=>q.type+':'+q.done),climb:()=>({climbing:!!climbTree,atTop,feet:Math.round(P.y+P.h),px:Math.round(P.x)}),setKey:(k,v)=>{keys[k]=v},setPos:(x,y)=>{P.x=x;P.y=y;P.vx=P.vy=0}};
+ setX:x=>{P.x=x},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice,char:!!stage.char}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot,robotX:robots.map(r=>Math.round(r.x)+':'+(r.dead?1:0))}),win:winLevel,win2:winChapter2,win3:winChapter3,retry:failRetry,skipCut:closeCut,cut:showCut,start2:startChapter2,start3:startChapter3,start4:startChapter4,start5:startChapter5,start6:startChapter6,win4:winChapter4,win5:winChapter5,win6:winChapter6,cannonSeq:()=>cannonSeq?cannonSeq.t:null,bossSel:()=>selOpt,moveBoss:moveBossSel,pickBoss:pickBoss,bossActs:()=>[...document.getElementById('bossOpts').children].map(b=>b.dataset.act),doors8:()=>DOORS8.map(d=>({n:d.n,x:Math.round(d.f*stage.len)})),nearDoor:()=>nearDoor8?nearDoor8.n:null,snake:()=>snake?{hp:snake.hp,dead:snake.dead,x:Math.round(snake.x)}:null,pts:()=>pts.map(q=>q.type+':'+q.done),climb:()=>({climbing:!!climbTree,atTop,feet:Math.round(P.y+P.h),px:Math.round(P.x)}),setKey:(k,v)=>{keys[k]=v},setPos:(x,y)=>{P.x=x;P.y=y;P.vx=P.vy=0}};
 const shot=new URLSearchParams(location.search).get('shot');
 if(shot){setTimeout(()=>{if(shot==='hud'){startGame();loadStage(2);P.x=620}
  if(shot==='choice'){startGame();openChoice('wake')}
