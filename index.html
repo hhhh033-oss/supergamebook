@@ -179,7 +179,7 @@ const STAGES=[
  {bg:'sea',len:3000,name:'Under the Sea',clip:'ship',sub:'Swim! Explore the sunken ship!',swim:true,coins:[[500,640],[1200,520],[1900,640],[2500,520]],plats:[],robots:[[1600,1450,1750]],trigger:2660,choice:'seaDoor',char:true,pts:[[1000,'chest'],[2000,'ghost']]},
  {bg:'sea',len:2400,name:'Crab Kingdom',clip:'crab',sub:'The crabs are marching sideways!',swim:true,coins:[[500,640],[1200,520],[1900,640]],plats:[],robots:[],trigger:2060,choice:'crabDoor',char:true,pts:[[800,'crab'],[1500,'crab',1]]},
  {bg:'sea',len:2400,name:'Mermaid Treasure',clip:'mermaid',sub:'A mermaid guards the treasure!',swim:true,coins:[[500,640],[1200,520],[1900,640]],plats:[],robots:[],trigger:2060,choice:'mermaidDoor',char:true,pts:[[1000,'treasure'],[1600,'mermaid']]},
- {bg:'hedge',len:2700,name:'Forest Hedge',clip:'forest',sub:'Search the hedge! Climb the big tree!',coins:[[450,640],[1150,520],[1850,640],[2350,520]],plats:[[360,700,200],[1060,580,270],[1760,460,270]],robots:[[2050,1900,2200]],trigger:2360,choice:'forestDoor',pts:[[700,'tree'],[1400,'tree']]},
+ {bg:'hedge',len:2700,name:'Forest Hedge',clip:'forest',sub:'Press UP at the big tree to climb!',coins:[[450,640],[1150,520],[1850,640],[2350,520]],plats:[[360,700,200],[1060,580,270],[1760,460,270]],robots:[[2050,1900,2200]],trigger:2360,choice:'forestDoor',pts:[[700,'tree'],[1400,'tree']]},
  {bg:'beach',len:2700,name:'Sky Cannon',clip:'sky',sub:'Jump the cloud platforms to the cannon!',coins:[[450,640],[1150,520],[1850,640]],plats:[[360,700,220],[860,580,240],[1360,460,240],[1860,340,260]],robots:[],trigger:2360,choice:'cannonDoor',char:true,pts:[[2050,'cannon']]}];
 // in-scene interactions per stage, all from the book (Stanley 2027-01-01):
 // p35 window noise -> find the sound; p71 green bush left / grey bush right,
@@ -206,7 +206,7 @@ const INTERACT=[
  {bricks:[],carrots:[[700,740],[2100,740]],springs:[],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
  {bricks:[[900,612]],carrots:[[1000,740],[2200,740]],springs:[[1000],[1700]],bushes:[[500,'green'],[1600,'grey']],switches:[],crates:[],noises:[],rocks:[],knocks:[]},
  {bricks:[],carrots:[[700,740],[1600,740]],springs:[[800],[1300]],bushes:[],switches:[],crates:[],noises:[],rocks:[],knocks:[]}];
-let cannonSeq=null;let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0,pts=[],snake=null; // no wooden door (Stanley): switches stay, path always open
+let cannonSeq=null,climbTree=null,atTop=false,prevUp=false;let bricks=[],carrots=[],springs=[],bushes=[],switches=[],crates=[],noises=[],rocks=[],knocks=[],carrotsGot=0,pts=[],snake=null; // no wooden door (Stanley): switches stay, path always open
 const CHOICES={
  wake:{clip:'wake',ask:'What is going on out there?',sub:'Listen first! What should Super Rabbit Boy do?',opts:[
    {t:'KEEP SLEEPING',icon:'bed',fail:'sleep',failText:'He dreams about scary, noisy carrots!'},
@@ -260,7 +260,7 @@ let P=null,robots=[],coins=[],choiceId=null,selOpt=0,failKind=null,lastGround={x
 const keys={};
 function heartSVG(on){return '<svg class="heart" viewBox="0 0 24 22"><path d="M12 20C5 15 2 11 2 7.5 2 4.5 4.5 2 7.5 2c2 0 3.7 1.1 4.5 2.7C12.8 3.1 14.5 2 16.5 2 19.5 2 22 4.5 22 7.5c0 3.5-3 7.5-10 12.5z" fill="'+(on?'#ff5b7f':'#3a4a73')+'" stroke="#000" stroke-width="2"/></svg>'}
 function hud(){$('hearts').innerHTML=[0,1,2].map(i=>heartSVG(i<hearts)).join('');$('coinN').textContent=coinsGot;$('levelName').textContent=stage?stage.name:'Castle Morning'}
-function loadStage(i,keep,restore){cannonSeq=null;stageIdx=i;stage=STAGES[i];cam=0;camX=0;floaters=[];rings=[];hitstop=0;
+function loadStage(i,keep,restore){cannonSeq=null;climbTree=null;atTop=false;prevUp=false;stageIdx=i;stage=STAGES[i];cam=0;camX=0;floaters=[];rings=[];hitstop=0;
  if(restore){coinsGot=snapCoins;carrotsGot=snapCarrots}else{snapCoins=coinsGot;snapCarrots=carrotsGot}
  P={x:120,y:GY-120,w:64,h:110,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,dropT:0,dashT:0,dashCd:0,invuln:0,hurtT:0,dead:false,anim:'idle',animT:0,prevAnim:'idle',prevFrame:0,blendT:0,squash:0,stretch:0,landT:0};parts=[];camX=0;
  lastGround={x:120,y:GY};
@@ -311,12 +311,13 @@ function failRetry(){show(null);state='play';hearts=3;hud();openChoice(choiceId)
 function bindBtn(id,key){const b=$(id);const on=e=>{e.preventDefault();vib(10);keys[key]=true;b.classList.add('held');if(key==='jump')P&&(P.jbuf=8);if(key==='dash')keys.dashQ=true};
  const off=e=>{keys[key]=false;b.classList.remove('held')};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)}
-bindBtn('btnL','left');bindBtn('btnR','right');bindBtn('btnU','jump');bindBtn('btnD','down');bindBtn('btnA','jump');bindBtn('btnB','dash');
+bindBtn('btnL','left');bindBtn('btnR','right');bindBtn('btnU','up');bindBtn('btnD','down');bindBtn('btnA','jump');bindBtn('btnB','dash');
 addEventListener('keydown',e=>{const k=e.key;
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(k))e.preventDefault();
  if(k==='ArrowLeft'||k==='a')keys.left=true;if(k==='ArrowRight'||k==='d')keys.right=true;
  if(k==='ArrowDown'||k==='s')keys.down=true;if((k==='x'||k==='b'||k==='Shift')&&!keys.dash){keys.dash=true;keys.dashQ=true}
- if(k==='ArrowUp'||k==='w'||k===' '||k==='z'){if(state==='choice'&&k==='ArrowUp')moveSel(-1);else{keys.jump=true;if(P)P.jbuf=8}}
+ if(k==='ArrowUp'||k==='w'){if(state==='choice')moveSel(-1);else keys.up=true}
+ if(k===' '||k==='z'){keys.jump=true;if(P)P.jbuf=8}
  if(state==='choice'){if(k==='ArrowDown')moveSel(1);if(k==='Enter'||k===' ')pickOpt(selOpt)}
  else if(state==='cover'&&(k==='Enter'||k===' '))startGame();
  else if((state==='fail')&&(k==='Enter'||k===' '))failRetry();
@@ -326,7 +327,7 @@ addEventListener('keydown',e=>{const k=e.key;
 addEventListener('keyup',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='a')keys.left=false;if(k==='ArrowRight'||k==='d')keys.right=false;
  if(k==='ArrowDown'||k==='s')keys.down=false;if(k==='x'||k==='b'||k==='Shift')keys.dash=false;
- if(k==='ArrowUp'||k==='w'||k===' '||k==='z')keys.jump=false});
+ if(k==='ArrowUp'||k==='w')keys.up=false;if(k===' '||k==='z')keys.jump=false});
 function moveSel(d){const n=CHOICES[choiceId].opts.length;selOpt=(selOpt+d+n)%n;beep(660,.07);
  [...$('optBox').children].forEach((b,i)=>b.classList.toggle('sel',i===selOpt))}
 function togglePause(){if(state==='play'){state='pause';show('pauseOv');if(curAudio)curAudio.pause()}
@@ -350,13 +351,50 @@ function update(){frame++;
   if(t>=118){cannonSeq=null;openChoice(stage.choice)}
   return}
 
+ // ===== tree climbing (Stanley: press UP at the big tree, climb to the
+ // treetop lookout p18; DOWN climbs back down) =====
+ const trees=pts.filter(q=>q.type==='tree');
+ const nearTree=trees.find(q=>Math.abs(P.x+32-q.x)<80);
+ for(const q of trees)if(Math.abs(P.x+32-q.x)>=120)q.prompted=0;
+ if(!climbTree&&nearTree&&!nearTree.prompted&&P.onGround){nearTree.prompted=1;
+  fx(nearTree.x,GY-300,{color:'#69b83e',color2:'#ffc61a',n:18,text:'PRESS UP!',sfx:'rustle',vib:20});
+  hint('A big tree! Press UP to climb to the top!')}
+ if(!climbTree&&nearTree&&keys.up&&P.onGround){climbTree=nearTree;atTop=false;
+  P.x=nearTree.x-32;P.vx=0;P.vy=0;P.face=1;P.onGround=false;
+  fx(nearTree.x,GY-120,{color:'#69b83e',color2:'#ffc61a',n:26,text:'CLIMB!',shake:4,sfx:'rustle',vib:35,big:1});
+  hint('Climbing! Hold UP… DOWN climbs back down.')}
+ if(climbTree){
+  if(keys.jump&&P.jbuf>0){ // A jumps off the tree
+   const tx=climbTree.x;climbTree=null;atTop=false;P.vy=-13;P.vx=P.face*5;P.jbuf=0;P.stretch=1;
+   fx(tx,P.y+55,{color:'#69b83e',n:18,text:'JUMP!',sfx:'jump',vib:25});}
+  else{
+   const topFeet=GY-296;
+   const mv=(keys.down?3.6:0)-(keys.up?3.6:0);
+   let feet=P.y+P.h+mv;feet=Math.max(topFeet,Math.min(GY,feet));
+   P.y=feet-P.h;P.vy=mv;P.vx=0;P.x=climbTree.x-32;P.onGround=feet>=GY;
+   if(mv!==0&&frame%7===0){ // scrambling feedback: leaves + rustle + buzz
+    for(let i=0;i<4;i++)parts.push({x:climbTree.x+(Math.random()-.5)*150,y:P.y+30+Math.random()*70,vx:(Math.random()-.5)*2,vy:1.4,t:26,color:'#69b83e',s:9});
+    if(frame%21===0){sfx('rustle');vib(12);shake=Math.max(shake,2)}}
+   if(feet<=topFeet+2&&!atTop){atTop=true;climbTree.pop=14;
+    if(!climbTree.done){climbTree.done=1;coinsGot+=3;hud()}
+    fx(climbTree.x,GY-320,{color:'#69b83e',color2:'#ffc61a',n:40,text:'LOOKOUT! +3',shake:6,sfx:'win',vib:[40,30,40],big:1,stop:3});
+    hint('From the treetop he can see the mountain, the sea and the forest! DOWN climbs down.')}
+   if(feet>GY-200)atTop=false;
+   if(feet>=GY&&mv>0){const tx=climbTree.x;climbTree=null;atTop=false;P.onGround=true;P.vy=0;
+    fx(tx,GY-40,{color:'#69b83e',color2:'#ffffff',n:22,text:'BACK DOWN!',shake:4,sfx:'rustle',vib:30});
+    dust(tx,GY,14);hint('Back on the ground! The cloud platforms are up there!')}
+   const camT3=Math.max(0,Math.min(stage.len-W,P.x-W*0.38));camX+=(camT3-camX)*0.12;cam=Math.round(camX);
+   if(P.invuln>0)P.invuln--;if(P.hurtT>0)P.hurtT--;
+   prevUp=!!keys.up;return}}
+ if(keys.up&&!prevUp&&!nearTree&&state==='play')P.jbuf=8; // UP still jumps away from trees
+ prevUp=!!keys.up;
  if(stage&&stage.swim){ // underwater: swim up/down/left/right, bubbles, buoyancy
   const tvx2=(keys.right?4.2:0)-(keys.left?4.2:0);
   if(P.dashCd>0)P.dashCd--;
   if(keys.dashQ){keys.dashQ=false;if(P.dashCd<=0){P.dashT=14;P.dashCd=48;sfx('splash');vib(18);ring(P.x+32,P.y+55,'#bfeaff')}}
   P.vx+=((P.dashT>0?P.face*11:tvx2)-P.vx)*0.18;if(P.dashT>0)P.dashT--;
   if(tvx2)P.face=Math.sign(tvx2);
-  const tvy=(keys.down?3.6:0)-((keys.jump)?4.4:0)+0.55; // gentle sink
+  const tvy=(keys.down?3.6:0)-((keys.jump||keys.up)?4.4:0)+0.55; // gentle sink
   P.vy+=(tvy-P.vy)*0.16;
   P.x=Math.max(10,Math.min(stage.len-80,P.x+P.vx));
   P.y=Math.max(50,Math.min(GY-110,P.y+P.vy));P.onGround=P.y>=GY-112;
@@ -377,7 +415,7 @@ function update(){frame++;
  // Down on a high platform: drop straight through to the ground (Stanley)
  if(keys.down&&P.onGround&&P.y+P.h<GY-4){P.dropT=16;P.y+=8;P.vy=2.5;P.onGround=false;P.coyote=0;dust(P.x+32,P.y+P.h,4)}if(P.invuln>0)P.invuln--;if(P.hurtT>0)P.hurtT--;
  if(P.jbuf>0&&(P.onGround||P.coyote>0)){P.vy=-16.5;P.onGround=false;P.coyote=0;P.jbuf=0;P.stretch=1;sfx('jump');dust(P.x+32,P.y+P.h,9);ring(P.x+32,P.y+P.h,'#ffffff')}
- if(!keys.jump&&P.vy<-7&&!(P.springT>0))P.vy=-7;if(P.springT>0)P.springT--;
+ if(!keys.jump&&!keys.up&&P.vy<-7&&!(P.springT>0))P.vy=-7;if(P.springT>0)P.springT--;
  if(!stage.swim)P.vy=Math.min(P.vy+0.75,19);
  const wasGround=P.onGround,fallV=P.vy;if(!stage.swim){P.x+=P.vx;P.y+=P.vy}
  P.x=Math.max(10,Math.min(stage.len-80,P.x));P.onGround=false;
@@ -425,7 +463,7 @@ function update(){frame++;
   if(P.dropT<=0&&P.vy>=0&&P.x+P.w>cr.x+6&&P.x<cr.x+64&&Math.abs(P.y+P.h-cy)<22){P.y=cy-P.h;P.vy=0;P.onGround=true}}
 
  // ===== CHAPTER 2 interactions =====
- for(const q of pts){if(q.pop>0)q.pop--;
+ for(const q of pts){if(q.pop>0)q.pop--;if(q.type==='tree')continue; // tree = press UP to climb, handled above
   if(!q.done&&Math.abs(P.x+32-q.x)<78&&(stage.swim||P.onGround||P.dashT>0)){q.done=1;q.pop=14;
    const M={book:['SECRET POWER-UP!','The book says a secret power-up is hidden! Check the trapdoor!','#b07fe8','talk'],
     trapdoor:['CREAK!','A trapdoor under the rug! Go down to the tunnels?','#8a5d34','boom'],
@@ -438,7 +476,7 @@ function update(){frame++;
     crab:['SNAP SNAP!','Crabs march sideways! The Crab Queen is ahead!','#e23b3b','talk'],
     mermaid:['MARIA!','Welcome to my treasure room!','#b07fe8','talk'],
     treasure:['GOLD! +5','Treasure everywhere!','#ffc61a','win'],
-    tree:['RUSTLE! +3','You climb the tree and find coins! Cloud platforms are up there!','#69b83e','rustle'],
+    tree:['CLIMB!','Press UP to climb the big tree!','#69b83e','rustle'],
     cannon:['BOOM READY!','Climb in! Where should the cannon fire you?','#3a3a44','boom']}[q.type]||['POP!','','#ffc61a','pop'];
    if(q.type==='dirt'||q.type==='tree')coinsGot+=3;
    if(q.type==='chest'||q.type==='treasure')coinsGot+=5;
@@ -470,6 +508,7 @@ const ROWS={idle:0,run:1,jump:2,stomp:3,hurt:4,victory:5};
 function updateAnim(){ // per-anim clock + 90ms crossfade, same as Brotato-like game
  let next;
  if(state==='win')next='victory';else if(P.hurtT>0)next='hurt';
+ else if(climbTree)next=P.vy!==0?'run':'idle';
  else if(!P.onGround)next=P.vy<-3?'jump':(P.vy>5?'stomp':'run');
  else if(Math.abs(P.vx)>0.6)next='run';else next='idle';
  if(next!==P.anim){P.prevAnim=P.anim;P.prevFrame=curFrame();P.blendT=6;P.anim=next;P.animT=0}
@@ -533,6 +572,32 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
  ctx.clearRect(0,0,W,H);if(!stage||!P)return;if(state!=='pause')updateAnim();
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake--}
  drawBG();
+ if(atTop){ // treetop lookout (book p18): mountain / sea / forest + factory direction
+  const pw=Math.min(W-24,560),px0=(W-pw)/2,py0=14,ph=196;
+  ctx.fillStyle='#79c7e8';ctx.strokeStyle='#000';ctx.lineWidth=6;
+  ctx.beginPath();ctx.roundRect(px0,py0,pw,ph,16);ctx.fill();ctx.stroke();
+  ctx.save();ctx.beginPath();ctx.roundRect(px0+4,py0+4,pw-8,ph-8,12);ctx.clip();
+  const seg=pw/3;
+  ctx.fillStyle='#a8e0f5';ctx.fillRect(px0,py0,seg,ph); // mountain sky
+  ctx.fillStyle='#7a8aa0';ctx.beginPath();ctx.moveTo(px0+18,py0+ph-52);ctx.lineTo(px0+seg/2,py0+38);ctx.lineTo(px0+seg-18,py0+ph-52);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(px0+seg/2-26,py0+72);ctx.lineTo(px0+seg/2,py0+38);ctx.lineTo(px0+seg/2+26,py0+72);ctx.lineTo(px0+seg/2+10,py0+62);ctx.lineTo(px0+seg/2,py0+74);ctx.lineTo(px0+seg/2-12,py0+60);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1f8ac0';ctx.fillRect(px0+seg,py0,seg,ph); // sea
+  ctx.strokeStyle='#bfeaff';ctx.lineWidth=6;
+  for(let i=0;i<4;i++){ctx.beginPath();for(let xx=0;xx<=seg-24;xx+=12){const yy=py0+58+i*30+Math.sin((xx+frame*2)/18)*5;xx===0?ctx.moveTo(px0+seg+12+xx,yy):ctx.lineTo(px0+seg+12+xx,yy)}ctx.stroke()}
+  ctx.fillStyle='#ff6b5e';ctx.strokeStyle='#000';ctx.lineWidth=4; // whale fin in the sea
+  ctx.beginPath();ctx.moveTo(px0+seg+seg/2-30,py0+ph-58);ctx.lineTo(px0+seg+seg/2,py0+ph-96);ctx.lineTo(px0+seg+seg/2+30,py0+ph-58);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#bdeeb0';ctx.fillRect(px0+seg*2,py0,seg,ph); // forest
+  for(let i=0;i<3;i++){const tx=px0+seg*2+34+i*(seg-68)/2;
+   ctx.fillStyle='#8a5d34';ctx.fillRect(tx-7,py0+ph-92,14,44);
+   ctx.fillStyle='#3f9e3f';ctx.strokeStyle='#000';ctx.lineWidth=4;
+   ctx.beginPath();ctx.arc(tx,py0+ph-118,34,0,6.29);ctx.fill();ctx.stroke()}
+  ctx.restore();
+  ctx.textAlign='center';ctx.font='900 26px sans-serif';ctx.lineWidth=7;ctx.strokeStyle='#000';
+  const lab=(t,cx,dy)=>{ctx.strokeText(t,cx,py0+dy);ctx.fillStyle='#fff';ctx.fillText(t,cx,py0+dy)};
+  lab('MOUNTAIN',px0+seg/2,34);lab('SEA',px0+seg+seg/2,72);lab('FOREST',px0+seg*2+seg/2,72);
+  ctx.font='900 30px sans-serif';ctx.strokeText('LOOKOUT!',W/2,py0+34);ctx.fillStyle='#ffc61a';ctx.fillText('LOOKOUT!',W/2,py0+34);
+  ctx.font='900 24px sans-serif';ctx.strokeText('FACTORY →',px0+pw-86,py0+34);ctx.fillStyle='#fff';ctx.fillText('FACTORY →',px0+pw-86,py0+34)}
  // ground
  const gaps=stage.gaps||[];let segs=[[0,stage.len]];
  for(const g of gaps){const n=[];for(const s of segs){if(g[0]>s[0])n.push([s[0],g[0]]);if(g[1]<s[1])n.push([g[1],s[1]])}segs=n}
@@ -630,6 +695,11 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
    if(cannonSeq&&IMG.rabbit.complete)drawSheet(IMG.rabbit,64,80,2,ROWS.jump,Math.round(x+110+(cannonSeq.t-70)*3),Math.round(GY-60-(cannonSeq.t-70)*13),160,1)}}
   // distinct book-action overlay per element once touched (Stanley: every
   // element must visibly DO its own thing, not just a generic pop)
+  if(q.type==='tree'&&!climbTree&&Math.abs(P.x+32-q.x)<80){const bob2=Math.round(Math.sin(frame/8)*3)*2;
+   ctx.fillStyle='#ffc61a';ctx.strokeStyle='#000';ctx.lineWidth=5;
+   ctx.beginPath();ctx.roundRect(x-104,GY-430+bob2,208,52,14);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#000';ctx.font='900 30px sans-serif';ctx.textAlign='center';
+   ctx.fillText('↑ CLIMB!',x,GY-394+bob2)}
   if(q.done){const bt=frame/6+q.x;ctx.textAlign='center';
    const bubble=(txt,dy,c)=>{ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=4;
     const w=txt.length*19+28;ctx.beginPath();ctx.roundRect(x-w/2,GY+dy,w,44,14);ctx.fill();ctx.stroke();
@@ -707,7 +777,7 @@ loadStage(0);hud();loop();
 // test hooks
 window.__game={get state(){return state},get stage(){return stageIdx},get coins(){return coinsGot},get hearts(){return hearts},
  start:startGame,choice:openChoice,pick:pickOpt,setHearts:n=>{hearts=n;hud()},fx:()=>({floaters:floaters.length,rings:rings.length,hitstop,shake}),goto:i=>{show(null);state='play';loadStage(i)},
- setX:x=>{P.x=x},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice,char:!!stage.char}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot}),win:winLevel,retry:failRetry,start2:startChapter2,cannonSeq:()=>cannonSeq?cannonSeq.t:null,snake:()=>snake?{hp:snake.hp,dead:snake.dead,x:Math.round(snake.x)}:null,pts:()=>pts.map(q=>q.type+':'+q.done),setPos:(x,y)=>{P.x=x;P.y=y;P.vx=P.vy=0}};
+ setX:x=>{P.x=x},setY:y=>{P.y=y;P.vy=0},stageInfo:()=>({len:stage.len,trigger:stage.trigger,choice:stage.choice,char:!!stage.char}),anim:()=>({anim:P.anim,frame:curFrame(),vx:+P.vx.toFixed(2),cam:Math.round(cam),px:Math.round(P.x),py:Math.round(P.y+P.h),onGround:P.onGround,dashT:P.dashT,dashCd:P.dashCd}),view:()=>({W,H,scale:viewScale,cw:cv.width,ch:cv.height,cssW:cv.style.width,cssH:cv.style.height,dpr:window.devicePixelRatio||1,cam}),interact:()=>({bricks:bricks.filter(b=>b.hit).length,carrots:carrotsGot,bushes:bushes.filter(b=>b.shaken).length,bushGreen:bushes.filter(b=>b.shaken&&b.color==='green').length,bushGrey:bushes.filter(b=>b.shaken&&b.color==='grey').length,switches:switches.filter(x=>x.on).length,gate:null,noises:noises.filter(x=>x.found).length,rocks:rocks.filter(x=>x.hit).length,ambush:robots.filter(r=>r.rockX!==undefined&&!r.hidden).length,knocks:knocks.filter(x=>x.done).length,robotsDead:robots.filter(r=>r.dead).length,coins:coinsGot}),win:winLevel,retry:failRetry,start2:startChapter2,cannonSeq:()=>cannonSeq?cannonSeq.t:null,snake:()=>snake?{hp:snake.hp,dead:snake.dead,x:Math.round(snake.x)}:null,pts:()=>pts.map(q=>q.type+':'+q.done),climb:()=>({climbing:!!climbTree,atTop,feet:Math.round(P.y+P.h),px:Math.round(P.x)}),setKey:(k,v)=>{keys[k]=v},setPos:(x,y)=>{P.x=x;P.y=y;P.vx=P.vy=0}};
 const shot=new URLSearchParams(location.search).get('shot');
 if(shot){setTimeout(()=>{if(shot==='hud'){startGame();loadStage(2);P.x=620}
  if(shot==='choice'){startGame();openChoice('wake')}
