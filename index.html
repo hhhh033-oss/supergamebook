@@ -1184,14 +1184,11 @@ function draw(){fitCanvas();const sc=viewScale; // integer art-pixel scale, canv
     ctx.fillStyle='#ffc61a';ctx.strokeStyle='#000';ctx.lineWidth=4;
     ctx.beginPath();ctx.moveTo(d.f*stage.len-cam,GY-330+bob);ctx.lineTo(d.f*stage.len-cam-24,GY-292+bob);
     ctx.lineTo(d.f*stage.len-cam+24,GY-292+bob);ctx.closePath();ctx.fill();ctx.stroke()}}}
- if(stage.boss){const bx=stage.trigger+70-cam,bob=Math.round(Math.abs(Math.sin(frame/7))*4)*2;
-  const px=stage.trigger-30-cam;ctx.fillStyle='#f59a3c';ctx.strokeStyle='#000';ctx.lineWidth=5;
-  ctx.fillRect(px,GY-330,74,330);ctx.strokeRect(px,GY-330,74,330);
-  ctx.strokeStyle='#7a3b00';ctx.lineWidth=4;for(let i=0;i<stage.pillar;i++){ctx.beginPath();ctx.moveTo(px+12+i*18,GY-320);ctx.lineTo(px+30+i*14,GY-200);ctx.lineTo(px+16+i*18,GY-90);ctx.stroke()}
-  if(IMG.robotSheet.complete)drawSheet(IMG.robotSheet,192,240,Math.floor(frame/11)%2,0,bx,GY-bob,340,-1);
-  if(IMG.kingStand&&IMG.kingStand.complete)ctx.drawImage(IMG.kingStand,bx+120,GY-185,150,185);
+ if(stage.boss){const bx=stage.trigger+150-cam,bob=Math.abs(Math.sin(frame/9))*10;
+  bossPillar(ctx,stage.trigger-30-cam,GY-330,GY,74,(stage.pillar||1)-1);
+  bossRobot(ctx,bx,GY-bob,340,'stand',-1,0); // v6, King in cockpit, facing the rabbit
   ctx.fillStyle='#e23b3b';ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.font='900 64px sans-serif';ctx.textAlign='center';
-  if(frame%110<70){ctx.strokeText('!',bx-90,GY-350);ctx.fillText('!',bx-90,GY-350)}}
+  if(frame%110<70){ctx.strokeText('!',bx-150,GY-350-bob);ctx.fillText('!',bx-150,GY-350-bob)}}
  if(stage.giant&&IMG.rabbit.complete){const gx=stage.trigger+60-cam;
   drawSheet(IMG.rabbit,192,240,0,ROWS.idle,gx,GY,330,-1);
   if(IMG.kingStand&&IMG.kingStand.complete)ctx.drawImage(IMG.kingStand,gx-210,GY-110,90,110)}
