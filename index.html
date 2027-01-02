@@ -356,11 +356,11 @@ const CHOICES={
    {t:'OUTER SPACE',icon:'sign',fail:'space',failText:'Too far! You float into outer space!'},
    {t:'SEA MONSTER ISLAND',icon:'hole',fail:'monster',failText:'A sea monster! Swim away!'}]},
  gate:{clip:'gate',ask:'Robots guard the door!',sub:'Fight them, or sneak past?',opts:[
-   {t:'FIGHT THE ROBOTS!',icon:'attack',go:31,cut:'alarm',clip:'alarm',sub:'Super jump! More robots stream out of the factory!'},
+   {t:'FIGHT THE ROBOTS!',icon:'attack',go:18,cut:'alarm',clip:'alarm',sub:'Super jump! The factory alarm goes off!'},
    {t:'SNEAK PAST THEM',icon:'chase',go:19,cut:'gate',clip:'sneak',sub:'The robots have not spotted him!'}]},
- tide:{clip:'tide',ask:'Robots everywhere!',sub:'More and more robots! Now what?',opts:[
-   {t:'RUN INSIDE!',icon:'chase',go:19,cut:'alarm',clip:'runpast',sub:'He runs past the robots and through the factory door!'},
-   {t:'KEEP STOMPING!',icon:'attack',wave:1}]},
+ tide:{clip:'tide',ask:'Robots everywhere!',sub:'The robots surround him! Now what?',opts:[
+   {t:'RUN PAST THEM!',icon:'chase',go:19,cut:'alarm',clip:'runpast',sub:'He runs past the robots and through the factory door!'},
+   {t:'SUPER JUMP ATTACK!',icon:'attack',go:31,cut:'alarm',clip:'alarm',sub:'More and more robots stream out of the factory!'}]},
  yellowMaze:{clip:'yellowmaze',ask:'Which yellow door?',sub:'My friends must be around here somewhere!',opts:[
    {t:'TOP DOOR',icon:'sign',fail:'ceiling',failText:'The ceiling is too low! No super jump!'},
    {t:'MIDDLE DOOR',icon:'sign',go:20,cut:'song',clip:'maze',sub:'A maze of doors and hallways!'},
